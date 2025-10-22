@@ -129,7 +129,6 @@ module.exports = grammar({
 
     identifier: ($) => /[a-zA-Z_][a-zA-Z0-9_\.\-\@\+\*]*/,
 
-    // Namespaced Identifier: 用于 geosite:cn, geoip:private 等结构（包含冒号）
     namespaced_identifier: ($) =>
       /[a-zA-Z_][a-zA-Z0-9_\.\-\@\+\*]*(:[a-zA-Z0-9_\.\-\@\+\*]+)+/,
 
@@ -137,7 +136,7 @@ module.exports = grammar({
 
     string: ($) => choice(/'[^'\n]*'/, /"[^"\n]*"/),
 
-    number: ($) => /-?[0-9]+(\.[0-9]+)?/,
+    number: ($) => /-?[0-9]+(\.[0-9]+)*/,
 
     time_duration: ($) => seq($.number, choice("ms", "s", "m", "h", "d")),
 

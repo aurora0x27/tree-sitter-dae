@@ -40,9 +40,6 @@
   ":"
   "!"
   "&&"
-  "="
-  "+"
-  "-"
 ] @operator
 
 ; -----------------------------------------------------------------------------
@@ -52,8 +49,6 @@
 (string) @string
 (number) @number
 (time_duration) @number
-(boolean) @boolean
-"null" @constant.builtin
 
 ; -----------------------------------------------------------------------------
 ; Identifiers / Variables
@@ -69,7 +64,7 @@
 ["{" "}"] @punctuation.bracket
 ["(" ")"] @punctuation.bracket
 ["[" "]"] @punctuation.bracket
-["," ";"] @punctuation.delimiter
+[","] @punctuation.delimiter
 
 ; -----------------------------------------------------------------------------
 ; Comments

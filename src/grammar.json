@@ -436,7 +436,7 @@
     },
     "number": {
       "type": "PATTERN",
-      "value": "-?[0-9]+(\\.[0-9]+)?"
+      "value": "-?[0-9]+(\\.[0-9]+)*"
     },
     "time_duration": {
       "type": "SEQ",
