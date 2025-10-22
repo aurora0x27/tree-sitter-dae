@@ -1,0 +1,40 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "dae",
+      "camelcase": "Dae",
+      "title": "Dae",
+      "scope": "source.dae",
+      "file-types": [
+        "dae"
+      ],
+      "injection-regex": "^dae$",
+      "class-name": "TreeSitterDae"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Parser for dae -- a high-performance transparent proxy solution.",
+    "authors": [
+      {
+        "name": "aurora0x27",
+        "email": "qingfengzl0831@163.com",
+        "url": "https://blog.qingfengzl.top/"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/aurora0x27/tree-sitter-dae"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}

@@ -1,0 +1,36 @@
+global {
+}
+
+group {
+    group2 {
+        # Filter nodes from the global node pool defined by the subscription and node section above.
+        #filter: subtag(my_sub) && !name(keyword: 'ExpireAt:')
+        # Multiple filters indicate 'or' logic.
+        filter: subtag(regex: '^my_', another_sub) && !name(keyword: 'ExpireAt:')
+
+        # Filter nodes from the global node pool defined by tag.
+        #filter: name(node1, node2)
+
+        # Filter nodes and give a fixed latency offset to archive latency-based failover.
+        # In this example, there is bigger possibility to choose US node even if original latency of US node is higher.
+        filter: name(HK_node)
+        filter: name(US_node) [add_latency: -500ms]
+
+        # Select the node with min average of the last 10 latencies from the group for every connection.
+        policy: min_avg10
+    }
+}
+routing {
+    pname(NetworkManager) -> direct
+    dip(224.0.0.0/3, 'ff00::/8') -> direct
+
+    ### Write your rules below.
+
+    # Disable h3 because it usually consumes too much cpu/mem resources.
+    l4proto(udp) && dport(443) -> block
+    dip(geoip:private) -> direct
+    dip(geoip:cn) -> direct
+    domain(geosite:cn) -> direct
+
+    fallback: proxy
+}
